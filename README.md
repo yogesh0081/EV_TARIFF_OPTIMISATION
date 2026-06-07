@@ -1,7 +1,8 @@
 # Agentic AI-Based Dynamic Tariff Optimization for EV Charging Networks
 
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
-[![License](https://img.shields.io/badge/license-Analytics%20Project-green.svg)]()
+
+**Author:** Yogesh Baghel
 
 A production-grade analytics and machine learning system that optimizes electric vehicle (EV) charging tariffs across a city-scale charging network. Built on the **UrbanEV Shenzhen** dataset and **ACN Caltech** session data, the platform combines demand forecasting, rule-based and optimization-driven dynamic pricing, a three-agent AI orchestration layer, simulation, and real-time monitoring.
 
@@ -31,8 +32,6 @@ A production-grade analytics and machine learning system that optimizes electric
 - [Outputs & Reports](#outputs--reports)
 - [Business Recommendations](#business-recommendations)
 - [Troubleshooting](#troubleshooting)
-- [Presentation](#presentation)
-- [License](#license)
 
 ---
 
@@ -122,8 +121,6 @@ The system implements **11 pipeline phases** from raw data ingestion through bus
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-See also: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
-
 ---
 
 ## Project Structure
@@ -138,10 +135,6 @@ EV_TARIFF_OPTIMISATION/
 │       ├── figures/                # EDA visualizations (PNG)
 │       ├── models/                 # Trained ML models (joblib)
 │       └── reports/                # JSON + Markdown reports
-├── docs/
-│   ├── ARCHITECTURE.md             # System architecture reference
-│   └── presentation/
-│       └── SLIDES.md               # Full presentation deck content
 ├── notebooks/
 │   └── analysis.ipynb              # Interactive exploratory analysis
 ├── scripts/
@@ -533,18 +526,6 @@ Update `paths.urbanev_dir` and `paths.acn_file` in `config/config.yaml` to your 
 ### Memory errors during training
 
 Reduce the training sample in `src/models/forecasting.py` or run phases individually via `scripts/run_phases_5_10.py`.
-
----
-
-## Presentation
-
-A complete slide deck with speaker notes is available at [`docs/presentation/SLIDES.md`](docs/presentation/SLIDES.md). It covers all 11 pipeline phases, data sources, model results, agent architecture, simulation impact, and deployment roadmap.
-
----
-
-## License
-
-Analytics competition project — UrbanEV + ACN datasets. See dataset providers for usage terms.
 
 ---
 
