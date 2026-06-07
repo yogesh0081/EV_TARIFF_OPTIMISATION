@@ -1,0 +1,45 @@
+{
+  "quality_summary": {
+    "generated_at": "2026-06-07T12:59:23.789142",
+    "total_datasets": 10,
+    "total_rows": 61951,
+    "datasets_with_missing": [
+      "acn_sessions"
+    ],
+    "datasets_with_duplicates": [
+      "acn_sessions"
+    ]
+  },
+  "relationships": {
+    "temporal_alignment": {
+      "time.csv_rows": 8640,
+      "timeseries_rows": 8640,
+      "aligned": true,
+      "interval": "5 minutes",
+      "period": "2022-06-19 to 2022-09-18 (approx 92 days)",
+      "join_key": "time.csv row index (0-based) + 1 = timestamp column"
+    },
+    "spatial_units": {
+      "stations.csv": "1706 individual stations (station_id)",
+      "information.csv": "247 grid zones (grid)",
+      "timeseries_grids": 247,
+      "grids_in_info": 247,
+      "grids_in_timeseries_not_info": 0,
+      "note": "Time-series use grid IDs; stations.csv uses separate station_id"
+    },
+    "fact_tables": {
+      "occupancy": "Occupied charger count \u2192 utilization = occupancy / count",
+      "volume": "Energy kWh \u2192 demand proxy",
+      "duration": "Charging hours \u2192 load intensity",
+      "price": "Tariff CNY/kWh \u2192 revenue = volume \u00d7 price"
+    },
+    "graph_structure": {
+      "adj.csv": "Binary adjacency for spatial features & congestion spillover",
+      "distance.csv": "Continuous distance for spatial clustering"
+    },
+    "acn_complement": {
+      "role": "Session-level granularity for waiting time & user behavior",
+      "join": "Independent dataset; enriches duration/occupancy patterns"
+    }
+  }
+}

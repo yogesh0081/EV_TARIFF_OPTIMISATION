@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-06-07T13:01:05.199595",
+  "kpis": {
+    "revenue_gain_pct": 15.19,
+    "baseline_revenue": 64016898.66,
+    "dynamic_revenue": 73741114.11,
+    "avg_utilization": 0.2257,
+    "avg_congestion_score": 0.2347,
+    "avg_waiting_time_proxy": 0.01,
+    "pct_overloaded_grids": 0.0,
+    "pct_underutilized_grids": 74.9,
+    "forecast_mae": 1.4277
+  },
+  "alerts": [],
+  "recommendations": [
+    "Apply aggressive off-peak discounts to underutilized grids"
+  ]
+}

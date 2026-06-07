@@ -1,0 +1,113 @@
+{
+  "stations.csv": {
+    "description": "Physical EV charging station locations in Shenzhen",
+    "granularity": "station-level",
+    "columns": {
+      "station_id": "Unique station identifier (1-1706)",
+      "latitude": "WGS84 latitude (Shenzhen ~22.5\u00b0N)",
+      "longitude": "WGS84 longitude (Shenzhen ~114\u00b0E)",
+      "fast": "Number of DC fast chargers at station",
+      "slow": "Number of AC slow chargers at station",
+      "count": "Total charger count (fast + slow)"
+    }
+  },
+  "information.csv": {
+    "description": "Grid-level charging zone metadata (UrbanEV aggregation unit)",
+    "granularity": "grid-level",
+    "columns": {
+      "num": "Row index",
+      "grid": "Grid zone ID \u2014 joins to occupancy/volume/duration/price columns",
+      "count": "Total chargers in grid zone",
+      "fast_count": "Fast chargers in grid",
+      "slow_count": "Slow chargers in grid",
+      "area": "Grid area in km\u00b2",
+      "lon": "Grid centroid longitude",
+      "la": "Grid centroid latitude",
+      "CBD": "Central Business District flag (1=CBD, 0=non-CBD)",
+      "dynamic_pricing": "Whether grid already has dynamic pricing (1=yes)"
+    }
+  },
+  "time.csv": {
+    "description": "Timestamp index for all time-series files (5-minute intervals)",
+    "granularity": "temporal index",
+    "columns": {
+      "month": "Month (6-9, Jun-Sep 2022)",
+      "day": "Day of month",
+      "year": "Year (2022)",
+      "hour": "Hour (0-23)",
+      "minute": "Minute (0,5,10,...,55)",
+      "second": "Second (always 0)"
+    },
+    "note": "Row index + 1 = timestamp column in occupancy/volume/duration/price"
+  },
+  "occupancy.csv": {
+    "description": "Number of occupied chargers per grid at each 5-min interval",
+    "granularity": "grid \u00d7 timestamp",
+    "columns": {
+      "timestamp": "Integer index (1-8640), maps to time.csv",
+      "grid_*": "Count of currently occupied chargers in grid zone"
+    },
+    "unit": "charger count (integer)"
+  },
+  "volume.csv": {
+    "description": "Energy delivered (kWh) per grid per 5-min interval",
+    "granularity": "grid \u00d7 timestamp",
+    "columns": {
+      "timestamp": "Integer index",
+      "grid_*": "Energy volume in kWh for the interval"
+    },
+    "unit": "kWh"
+  },
+  "duration.csv": {
+    "description": "Total charging duration (hours) per grid per 5-min interval",
+    "granularity": "grid \u00d7 timestamp",
+    "columns": {
+      "timestamp": "Integer index",
+      "grid_*": "Aggregate charging duration in hours"
+    },
+    "unit": "hours"
+  },
+  "price.csv": {
+    "description": "Electricity tariff per grid per 5-min interval",
+    "granularity": "grid \u00d7 timestamp",
+    "columns": {
+      "timestamp": "Integer index",
+      "grid_*": "Price in CNY/kWh (range ~0.25-1.34)"
+    },
+    "unit": "CNY/kWh"
+  },
+  "adj.csv": {
+    "description": "Spatial adjacency matrix between grid zones (graph edges)",
+    "granularity": "grid \u00d7 grid",
+    "columns": {
+      "node_id": "Source grid ID",
+      "grid_*": "Binary adjacency (1=neighbors, 0=not)"
+    }
+  },
+  "distance.csv": {
+    "description": "Pairwise geographic distance between grid centroids",
+    "granularity": "grid \u00d7 grid",
+    "columns": {
+      "Unnamed: 0": "Row index",
+      "grid_*": "Distance in km between grid centroids"
+    },
+    "unit": "km"
+  },
+  "acndata_sessions.json.xlsx": {
+    "description": "ACN (Adaptive Charging Network) session-level charging records",
+    "granularity": "session-level",
+    "site": "Caltech campus, Apr-Dec 2018",
+    "key_columns": {
+      "sessionID": "Unique session identifier",
+      "connectionTime": "Vehicle plug-in timestamp",
+      "disconnectTime": "Vehicle unplug timestamp",
+      "doneChargingTime": "Charging completion timestamp",
+      "kWhDelivered": "Energy delivered during session",
+      "stationID": "Charger station identifier",
+      "siteID": "Site identifier",
+      "clusterID": "Charger cluster ID",
+      "kWhRequested": "Requested energy (if provided)",
+      "minutesAvailable": "Available charging window"
+    }
+  }
+}

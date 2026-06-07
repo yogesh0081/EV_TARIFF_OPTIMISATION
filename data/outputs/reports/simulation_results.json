@@ -1,0 +1,46 @@
+{
+  "fixed_pricing": {
+    "scenario": "fixed_pricing",
+    "total_revenue": 64016898.66,
+    "avg_utilization": 0.2257,
+    "avg_congestion": 0.2347,
+    "total_demand_kwh": 78274741.93,
+    "avg_waiting_time": 0.01
+  },
+  "dynamic_pricing": {
+    "scenario": "dynamic_pricing",
+    "total_revenue": 69478232.41,
+    "avg_utilization": 0.2257,
+    "avg_congestion": 0.2159,
+    "total_demand_kwh": 74624974.03,
+    "avg_waiting_time": 0.01
+  },
+  "improvements": {
+    "total_revenue": {
+      "fixed": 64016898.66,
+      "dynamic": 69478232.41,
+      "change_pct": 8.53
+    },
+    "avg_utilization": {
+      "fixed": 0.2257,
+      "dynamic": 0.2257,
+      "change_pct": 0.0
+    },
+    "avg_congestion": {
+      "fixed": 0.2347,
+      "dynamic": 0.2159,
+      "change_pct": -8.01
+    },
+    "total_demand_kwh": {
+      "fixed": 78274741.93,
+      "dynamic": 74624974.03,
+      "change_pct": -4.66
+    },
+    "avg_waiting_time": {
+      "fixed": 0.01,
+      "dynamic": 0.01,
+      "change_pct": 0.0
+    }
+  },
+  "revenue_gain_pct": 8.53
+}

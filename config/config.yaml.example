@@ -1,0 +1,43 @@
+# EV Tariff Optimisation - Project Configuration
+# Copy this file to config.yaml and update paths to your local datasets:
+#   cp config/config.yaml.example config/config.yaml
+
+paths:
+  urbanev_dir: "/path/to/UrbanEV_SZ_districts"
+  acn_file: "/path/to/acndata_sessions.json.xlsx"
+  processed_dir: "data/processed"
+  outputs_dir: "data/outputs"
+  figures_dir: "data/outputs/figures"
+  models_dir: "data/outputs/models"
+  reports_dir: "data/outputs/reports"
+
+data:
+  time_interval_minutes: 5
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  random_seed: 42
+
+pricing:
+  base_tariff: 1.0          # CNY/kWh baseline
+  min_tariff: 0.5
+  max_tariff: 2.5
+  high_utilization_threshold: 0.80
+  low_utilization_threshold: 0.30
+  congestion_threshold: 0.85
+  surge_multiplier: 1.35
+  discount_multiplier: 0.75
+
+forecasting:
+  targets:
+    - demand
+    - utilization
+    - charging_load
+    - congestion_probability
+  lag_periods: [1, 3, 6, 12, 24, 48]
+  rolling_windows: [3, 6, 12, 24]
+
+simulation:
+  scenarios:
+    - fixed_pricing
+    - dynamic_pricing

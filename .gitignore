@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ML training artifacts
+catboost_info/
+*.tfevents
+
+# Large generated data (re-run pipeline to recreate)
+data/processed/*.parquet
+data/raw/*
+!data/raw/.gitkeep
+
+# Trained models (re-run pipeline to recreate)
+data/outputs/models/*
+!data/outputs/models/.gitkeep
+
+# Local config with personal dataset paths (use config.yaml.example)
+config/config.yaml
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Logs
+*.log

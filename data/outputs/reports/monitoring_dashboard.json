@@ -1,0 +1,13 @@
+{
+  "revenue_gain_pct": 15.19,
+  "total_revenue_baseline": 64016898.66,
+  "total_revenue_dynamic": 73741114.11,
+  "avg_utilization": 0.2257,
+  "avg_congestion_score": 0.2347,
+  "avg_waiting_time_min": 0.01,
+  "peak_congestion_pct": 0.1,
+  "grids_overloaded": 0,
+  "grids_underutilized": 185,
+  "total_grids": 247,
+  "total_energy_kwh": 78274741.93
+}
